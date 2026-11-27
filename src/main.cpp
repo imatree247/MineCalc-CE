@@ -5438,7 +5438,7 @@ const char* keybinds[]=
 "    math  - toggle fast look/turn speed",
 "    arrows - changing perspective/look around",
 "    apps  - open this menu",
-"CRAFTING CHEST AND FURNACE MENUS CAN SCROLL",
+"SOME MENUS HAVE A SCROLL! PLEASE CHECK!",
 "Controls for crafting menu:",
 "    arrows - moving cursor around",
 "    Del+Enter - DELETE item cursor is on",
