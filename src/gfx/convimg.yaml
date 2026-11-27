@@ -44,6 +44,26 @@ converts:
       - emptyhunger.png
       - emptyheart.png
       - halfheart.png
+      - emptyarmor.png
+      - fullarmor.png
+      - halfarmor.png
+      - airbubble.png
+      - emptychestplate.png
+      - emptyboots.png
+      - emptyleggings.png
+      - emptyhelmet.png
+      - ironboots.png
+      - ironleggings.png
+      - ironchestplate.png
+      - ironhelmet.png
+      - goldboots.png
+      - goldleggings.png
+      - goldchestplate.png
+      - goldhelmet.png
+      - diamondboots.png
+      - diamondleggings.png
+      - diamondchestplate.png
+      - diamondhelmet.png
 
 
 # 3. Define the final AppVar output file
