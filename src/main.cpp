@@ -3744,7 +3744,16 @@ void use_bucket()
 			*temp=0;
 			add_updates_fully(temp);
 			if(gamemode!=GM_CREATIVE)
-				ghotbar[hotbarblock].id=WATERBUCKET;
+			{
+				if(ghotbar[hotbarblock].c==1)
+					ghotbar[hotbarblock].id=WATERBUCKET;
+				else
+				{
+					ghotbar[hotbarblock].c--;
+					add_item_to_inven(WATERBUCKET,1);
+				}
+			}
+
 		}
 	}
 }
@@ -7086,6 +7095,8 @@ int main(void){
 				grav+=(grav_amount*(dt>>2))>>(10+tempsw);
 				if(flying)
 					grav=0;
+				if(grav>1)
+					grav=1;
 				ply-=grav;
 				temp2=vis_map((int)plx,(int)ply,(int)plz);
 				if (!walk_thru_block(temp2))//if head stuck in wall
