@@ -17,3 +17,4 @@ In this log every time I say COMPATIBILITY CHANGE it is not backwards compatible
 
 0.0.7: 	Renderer update! around 2X SPEED UP! (went from ~5 fps to ~10 fps), and added fractional player movement! It plays 	much smoother now!
 
+0.0.8: Armor + inventory + river generation + swimming (kinda) + UI update! COMPATIBILITY CHANGE 
