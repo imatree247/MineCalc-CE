@@ -9,11 +9,11 @@ The game is chunk-based instead of one fixed map — each chunk is 32x32x32 (31x
 
 There are now four mobs in this game so far: sheep, pigs, zombies and piglins (in the nether). Sheep and pigs wander around and are passive; sheep drop mutton and wool when killed while pigs drop raw porkchops when killed. Zombies and piglins are hostile and they will both try to kill you. Zombies drop rotten flesh when killed, and piglins drop a gold ingot and raw porkchop when killed. 
 
-Speaking of the nether, I added the nether. You need to build a nether portal (like in minecraft), then use flint and steel to light it. Then, you get to go into the nether! Just like Minecraft, I would not reccomend trying to us a bed while in there though :). In the nether you can find: nether gold ore, piglins, netherrack, and magmablocks. 
+Speaking of the nether, I added the nether. You need to build a nether portal (like in minecraft), then use flint and steel to light it. Then, you get to go into the nether! Just like Minecraft, I would not recommend trying to use a bed while in there though :). In the nether you can find: nether gold ore, piglins, netherrack, and magma blocks. 
 
 The game is still a work in progress and I highly recommend playing with a high amount of ram. I also recommend not doing anything too insane (aka breaking every block in a chunk to see what will happen. What will happen, you might ask? 90% it works. Some times, it might refuse to save the chunk if you don't have enough ram free though). There's also currently no automatic archiving of newly-visited chunks until you exit cleanly, so if the game crashes mid-session, any chunk you entered since your last clean save/exit won't be preserved. If you are unable to run it (because it keeps quitting) I suggest archiving all of your stuff and clearing your RAM.
 
-One more thing to mention: in the crafting screen, you have to align all of your crafting recipies to the top left corner of the crafting table because I am NOT going to make like 5 recipies for each item. You can press MODE to find the recipe for an item
+One more thing to mention: in the crafting screen, you have to align all of your crafting recipies to the top left corner of the crafting table because I am NOT going to make like 5 recipies for each item. You can press MODE to find the recipe for an item.
 
 If you find a bug, please make a github issue. If you fix or know how to fix a bug, you can also make an issue. The only reasons I won't fix a bug is if it is too hard to fix or makes the game slower.
 
