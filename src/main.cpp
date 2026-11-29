@@ -1305,7 +1305,7 @@ const uint8_t* texturedata[]={
 	planksdarker,craftingtabletop,plankslighter,planksnorm,   furnacefront,cobblestone,furnacefront,cobblestone,  planksdarker,plankslighter,planksnorm,plankslighter, bedsidetop,bedtop,bedsidefront,bedtop,   glass, glass,glass,glass,  doorarch,brown,doorfronttop,clear,    doorbottomarch,clear,brown,brown, doorfronttop,brown,doorarch,clear, brown,clear,doorbottomarch,brown, magmablockx,magmablocky,magmablockx,magmablocky,       fire,firetop,fire,firetop, sandstonesidedarker,sandstonetop,sandstoneside,sandstonetop,     cactusside,cactustop,cactusside,cactustop ,ironorex,ironorey,ironorez,ironorey, goldorex,goldorey,goldorez,goldorey,    diamondorex,diamondorey,diamondorez,diamondorey, redstoneorex,redstoneorey,redstoneorez,redstoneorey, 
 	  coalorex,coalorey,coalorez,coalorey,   tntxz,tnty,tntxz,tnty,  tntxz,tnty,tntxz,tnty,                        explosionxyz,explosionxyz,explosionxyz,explosionxyz, graveltxt,graveltxt,graveltxt,graveltxt,   netherportaltxt,netherportaltxt,netherportaltxt,netherportaltxt,nethergoldorex,nethergoldorey,nethergoldorez,nethergoldorey,blue27,blue25,blue27,blue27,blue27,blue25,blue27,blue27, chestfront,chesttop,chestside,chesttop,
 	//netherbrick, netherfence, woodfence -- PLACEHOLDER textures (grey). swap in the real ones when you make them!
-	grey,grey,grey,grey, grey,grey,grey,grey, grey,grey,grey,grey, /*netherbrick/netherfence/woodfence*/
+	netherbrickx,netherbricky,netherbrickz,netherbricky, netherbrickfencex,netherbrickfencey,netherbrickfencez,netherbrickfencey, woodfencex,woodfencey,woodfencez,woodfencey, /*netherbrick/netherfence/woodfence*/
 	grey,grey,grey,grey, grey,grey,grey,grey, grey,grey,grey,grey, grey,grey,grey,grey, grey,grey,grey,grey, grey,grey,grey,grey, grey,grey,grey,grey, grey,grey,grey,grey, grey,grey,grey,grey, grey,grey,grey,grey, grey,grey,grey,grey, grey,grey,grey,grey, grey,grey,grey,grey, grey,grey,grey,grey, grey,grey,grey,grey, grey,grey,grey,grey, /*unusedtxt1-16*/
 //mobs
     skeletope,grey,skeletopf,clear,  skeletopf,grey,skeletope,clear,   skelebottom,skelebottom,skelebottom,skelebottom,   sheepface,grey,sheepside,grey,   sheepside,grey,sheepface,grey,     sheepback,grey,sheepside,grey,  sheepside,grey,sheepback,grey,     zombieface,zombieheadtop,zombiehead,zombieheadtop,     zombiehead,zombieheadtop,zombieface,zombieheadtop,      zombielegs,zombieheadtop,zombielegs,zombieheadtop  ,          pigface,pigtop,pigfrontside,pigtop,   pigfrontside,pigtop,pigface,pigtop,      pigback,pigtop,pigbackside,pigtop,    pigbackside,pigtop,pigback,pigtop,      piglinface,pigtop,piglintopside,pigtop,    piglintopside,pigtop,piglinface,pigtop,       piglinlegs,pigtop,piglinlegs,pigtop};
@@ -5824,6 +5824,7 @@ int main(void){
 	for(int i=UNUSEDFLOOR1;i<=UNUSEDFLOOR4;++i) hide_in_inventory[i]=true;
 	for(int i=UNUSEDSLAB1;i<=UNUSEDSLAB4;++i)   hide_in_inventory[i]=true;
 	for(int i=UNUSEDTXT1;i<=UNUSEDTXT16;++i)    hide_in_inventory[i]=true;
+	
 
 
 	auto *data_ptr = os_GetAppVarData("MNCFTIMG", NULL);
@@ -6349,7 +6350,7 @@ int main(void){
 
 		bool swimming=false;
 		uint8_t updatec=0;
-
+		add_item_to_inven(NETHERFENCE,3);
 		while (alive){
 			//dbg_printf("gfx_vbuffer=%p\n", (void*)gfx_vbuffer);
 			if(gamemode==2)

@@ -1,0 +1,17 @@
+{
+  // How TIde builds and runs this project. Hover a name for help, or press Ctrl+Space for options.
+  // "prerun" and "postrun" take shell lines and calculator steps such as "key.press(enter)";
+  // "program" is the program Run starts, "link": { "via": "usb" } the real calculator's cable,
+  // and "editor" settings used instead of yours while the project is open.
+  "calculator": "ce",
+  "language": "cpp",
+  "build": "make",
+  "prerun": [],
+  "postrun": [],
+  "send": ["bin/*.8xp", "bin/*.8xv"],
+  "libraries": true,
+  "runIn": "calculator",
+  "scripts": {
+    "clean": "make clean"
+  }
+}
