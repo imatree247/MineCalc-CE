@@ -1,5 +1,5 @@
 # MINECALC----Minecraft-for-the-TI-84-Plus-CE
-![MineCalc demo (these are the videos shown in the github)](trailers%20and%20stuff/tnt.opt.png) ![MineCalc demo](trailers%20and%20stuff/reeeaall.png) ![MineCalc demo](trailers%20and%20stuff/realwater.png)
+![MineCalc demo (these are the videos shown in the github)](trailers%20and%20stuff/tnt.opt.png) ![MineCalc demo](trailers%20and%20stuff/reeeaall.png) ![MineCalc demo](trailers%20and%20stuff/realwater.png) ![MineCalc demo](trailers%20and%20stuff/Untitled3.png)
 
 As the name sugests, this is a game similar to Minecraft but instead designed to run on the TI 84 Plus CE graphing calculator. It is coded in C++ using the C/C++ TI 84 Plus CE Toolchain (CEdev) as well as some assembly. It was tested using the CEmu TI-84 Plus CE calculator emulator. This code works for the TI-84 Plus CE Python Edition as well.
 
@@ -19,7 +19,11 @@ If you find a bug, please make a github issue. If you fix or know how to fix a b
 
 To run the game, first download TI Connect CE or visit a website like ticalc.link. If your OS is later than 5.5, you need the arTIfiCE jailbreak*. This will let you run assembly programs. Third, download the MINECALC.8xp file and the MNCFTIMG.8xv assets file from the bin folder and send both to the calculator. You NEED the asset file.
 
-With TNT, one other thing: I have not added any gunpowder yet so craft TNT with coal in the place of gunpowder instead. Another thing with TNT, if you leave the chunk when it is exploding, don't leave the chunk when it is exploding because it won't explode and you might become very sad.
+With TNT, one other thing: I have not added any gunpowder yet so craft TNT with coal in the place of gunpowder instead. Another thing with TNT, if you leave the chunk when it is exploding, don't leave the chunk when it is exploding because it won't explode and you might become very sad. 
+
+I also have added redstone! It is a little different than in normal Minecraft, but it does work! There are pressure plates (wood+stone), redstone dust, redstone blocks, redstone torches (that look terrible), and pistons that extend up and down.
+
+You sometimes also might need to put redstone dust between sources and powered things, unlike regular Minecraft. Doors and TNT are also redstone activated.
 
 *arTIfiCE is not a jailbreak. It is an exploit. Everyone calls it a jailbreak though so I am.
 
