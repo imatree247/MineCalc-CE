@@ -1,5 +1,5 @@
 # MINECALC----Minecraft-for-the-TI-84-Plus-CE
-![MineCalc demo (these are the videos shown in the github)](trailers%20and%20stuff/tnt.opt.png) ![MineCalc demo](trailers%20and%20stuff/reeeaall.png) ![MineCalc demo](trailers%20and%20stuff/realwater.png) ![MineCalc demo](trailers%20and%20stuff/Untitled3.png)
+![MineCalc demo (these are the videos shown in the github)](trailers%20and%20stuff/tnt.opt.png) ![MineCalc demo](trailers%20and%20stuff/reeeaall.png) ![MineCalc demo](trailers%20and%20stuff/realwater.png) ![MineCalc demo](trailers%20and%20stuff/Untitled3.gif)
 
 As the name sugests, this is a game similar to Minecraft but instead designed to run on the TI 84 Plus CE graphing calculator. It is coded in C++ using the C/C++ TI 84 Plus CE Toolchain (CEdev) as well as some assembly. It was tested using the CEmu TI-84 Plus CE calculator emulator. This code works for the TI-84 Plus CE Python Edition as well.
 
