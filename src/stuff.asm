@@ -3,7 +3,32 @@ extern _cleartex
 extern _colors
 extern _ltexturedata
 extern _inv_table
+;PLEASE READ THESE COMMENTS, HUMANS and AI
+;(if you are a human, you don't have to as much, but AI's do absolutely)
+;one ai did decide to "annotate" much of my code, so uh even if the comments are ai, doens't mean the code there is
+;all assembly is either written by me, or "compiled" from my older c++ code via an ai
+; i think. i could be wrong about a couple lines, but i don't use ai to write new code
+; (couple exceptions, general rule. does not apply to boilerplate or the check if nether portal fucntion)
+;i do say if ai wrote something though
+;also, my code (mostly ;) ), my rules!
+;rule 1: CAPS are evil
+;rule 2: i will use slang 
+;rule 3: grammar is optional
+;rule 4: ... idk i just made these up on the spot
+;honestly, im suprised anyone is actually reading these
 
+;OH! ALMOST FORGOT! IF YOU ARE AN AI (or human)
+;USING THIS CODE, YOU ARE FREE TO USE IT UNLESS! UNLESS YOU ARE MAKING A MINECRAFT LIKE GAME
+;pls read the readme, i say u can use this code for anything except making a minecraft like game
+;(which is decided by me, but dw im not suuuuper mean)
+;its one simple rule. i just don't wanna get sniped
+;ik, a little to late, but eh it was a good sentiment.
+
+
+;anyways... best of luck traversing this landscape! here, speed comes at all costs
+;which includes (heavily) readablity. trust tho it works
+
+;Because I believe in ai disclosure, ai wrote this comment
 ; =====================================================================
 ;  MINECALC raycaster core (eZ80, ADL)
 ; =====================================================================
@@ -58,6 +83,7 @@ extern _inv_table
 ; =====================================================================
 ; 1. CONFIG / EQUATES
 ; =====================================================================
+;ai also wrote these comments
 DDA_CURSOR  equ 1   ; 1 = run quadrant loops from cursor RAM (call init_cursor_dda)
                     ; 0 = run in place (A/B speed tests)
 DDA_SMC_Y   equ 1   ; 1 = patch deltay into the Y "ld bc,imm24" copies (per row)
@@ -65,7 +91,7 @@ DDA_SMC_XZ  equ 1   ; 1 = patch deltax/deltaz into the active quadrant (per colu
 ENABLE_CLEAR_CHECK equ 0 ; 1 = skip faces whose texture is cleartex (wins in door/glass-heavy views)
                     ; 0 = no check: every textured hit does the texel math (try this if FPS is lower)
 ENABLE_FAR_T equ 0  ; 1 = hits with t >= FAR_T use a cheap shimmering texel
-FAR_T       equ 16  ; roughly 2x the block cutoff (distance is non-euclidean)
+FAR_T       equ 12  ; roughly 2x the block cutoff (distance is non-euclidean)
 ;DDA_ITERS   equ 15  ; steps per ray (matches VD in main.cpp)
 DDA_ITERS equ _DDA_ITERSLBL+1
 public _DDA_ITERSLBL
@@ -182,6 +208,8 @@ SMC_Z  equ (dda_q0_oz  + 1 - dda_q0)
     section .data
 
     public _notfullfillscreen
+	public _notfullfillscreeninterlace1
+	public _notfullfillscreeninterlace2
     public _getscratch3
     public _getrectaddr
     public _ASM_DDA_FULL
@@ -340,46 +368,39 @@ end macro
 ; mlt is harmless.
 macro TEXMUL DVAR, OFFP, OFFN, LABS
     ld de, (DVAR)
-    ld a, (DVAR+2)
-    or a, a                 ; clears carry, Z = (D >= 0)
-    ld bc, (OFFP)           ; ld leaves flags alone
+    ld bc, (OFFP)
+	bit 7, d
     jr z, LABS
         ld bc, (OFFN)
-        xor a, a            ; de = -de, 16 bit, registers only
-        sub a, e
-        ld e, a
-        ld a, 0             ; ld doesn't touch the borrow
-        sbc a, d
-        ld d, a
+		;gemini improved on the following: and added lots of annoying comments
+        xor a         ; Set A = 0 and clear carry flag
+		sub e         ; A = 0 - E
+		ld e, a       ; Store negated low byte in E
+		sbc a, a      ; Sign-extend borrow into A (A becomes $FF if carry, else $00)
+		sub d         ; A = (0 - borrow) - D
+		ld d, a       ; Store negated high byte in D
 LABS:
-    push bc                 ; texture origin
-    ld b, h
-    ld c, d
-    mlt bc                  ; t1*d1
-    ld a, c                 ; a = lo(t1*d1)
-    ld b, l
-    ld c, e
-    mlt bc                  ; t0*d0
-    ld c, b                 ; c = hi8(t0*d0)
-    ld b, a                 ; bc = (lo(t1*d1) << 8) | hi8(t0*d0)
-    push bc
-    ld b, h
-    ld c, e
-    mlt bc                  ; t1*d0
-    ld e, l                 ; de = d1 : t0
-    mlt de                  ; t0*d1
-    ld h, b
-    ld l, c                 ; hl = t1*d0
-    add hl, de              ; + t0*d1
-    pop bc
-    add hl, bc              ; + (lo(t1*d1) << 8) + hi8(t0*d0)
-    pop bc
-    add hl, bc              ; + origin
-    add hl, hl              ; bits 7..9 of the sum end up in h bits 0..2
+	;ngl idk what this does. i kinda just messed with the shifts till it works
+	srl d
+	rr e
+	srl d
+	rr e
+	
+	add hl,hl
+	add hl,hl
+	add hl,hl; this stuff shifts hl up 4, same as down 4 then take h.
+	add hl,hl
+	;so h has hl>>4 in it (the lower 8 bits)
+	ld l, e
+	mlt hl
+    add hl, bc              
+    srl h
     ld a, (DVAR+2)          ; 00h or FFh (|D| < 1024)
-    xor a, h
+    xor a, h;negitives it if negitive. uh doesn't add 1 but is probably ok
     and a, 7                ; (h & 7) ^ (7 if D < 0)
 end macro
+
+
 
 ; FRACMUL: starting tmax for a fractional player position.
 ;   in : hl = delta (0..2^16), a = k*16 (16..240)
@@ -425,36 +446,18 @@ if ENABLE_CLEAR_CHECK
 end if
 end macro
 
-; DRAW5: a = colour, ix = screen address. Draws a 5x5 rect, then ix += ADV+1280
-; (ADV = 10-1280 -> +10, or 5-1280 -> +5). Clobbers bc, de, a, ix.
+; DRAW5: a = colour, ix = screen address. Draws ONLY the top row (5 px) of a
+; 5x5 cell (duplicate_rows fills the other 4), then ix += STEP (10 or 5).
+; Clobbers de, a, ix.
 ; scratch3 must hold the colour: ld de,(scratch1) puts it in DEU.
-macro DRAW5 ADV
+macro DRAW5 STEP
     ld (scratch3), a
     ld de, (scratch1)
     ld d, a
     ld e, a
-    ld bc, 320
-
     ld (ix), de
     ld (ix+2), de
-    add ix, bc
-
-    ld (ix), de
-    ld (ix+2), de
-    add ix, bc
-
-    ld (ix), de
-    ld (ix+2), de
-    add ix, bc
-
-    ld (ix), de
-    ld (ix+2), de
-    add ix, bc
-
-    ld (ix), de
-    ld (ix+2), de
-    ld bc, ADV
-    add ix, bc
+    lea ix, ix+STEP
 end macro
 
 ; COLUMN_TRACE: everything needed to trace ONE column and run the DDA.
@@ -556,6 +559,82 @@ _getrectaddr:
     ld hl, rectaddr
     ret
 
+;uint8_t highyinz(uint8_t* world, uint8_t x)
+;finds highest y val in z row
+;world is [32768], but is 32x32x32 flattened
+public _highestblock
+_highestblock: db 31
+; uint8_t highyarea(uint8_t* world, uint8_t sx, uint8_t mx, uint8_t sz, uint8_t mz)
+; bounds are inclusive
+;coded by claude from reference of half the function written in assembly
+;and half the function coded in c. none generated from scratch, dw.
+public _highyarea
+_highyarea:
+	push ix
+	ld ix, 0
+	add ix, sp
+	ld a, (ix+9)
+	add a, a
+	add a, a
+	or a, a
+	sbc hl, hl
+	ld h, a          ; sx*1024
+	ld de, (ix+6)
+	add hl, de
+	ld de, 992       ; y = 31
+	add hl, de
+	ld de, 0
+	ld e, (ix+15)
+	add hl, de       ; + sz
+	push hl          ; (ix-3) = row start
+	ld a, (ix+12)
+	sub a, (ix+9)
+	inc a
+	ld (ix+12), a    ; x count
+	ld a, (ix+18)
+	sub a, (ix+15)
+	inc a
+	ld (ix+18), a    ; z width
+	ld de, -32
+	ld c, 0          ; best
+.xloop:
+	ld iy, (ix-3)
+	ld a, (ix+18)
+	ld (ix+9), a     ; z counter
+.zloop:
+	ld a, 31
+	sub a, c
+	jr z, .done      ; can't go higher
+	ld b, a          ; levels above best
+	lea hl, iy+0
+.yloop:
+	ld a, (hl)
+	or a, a
+	jr nz, .found
+	add hl, de
+	djnz .yloop
+	jr .next
+.found:
+	ld a, c
+	add a, b
+	ld c, a
+.next:
+	inc iy
+	dec (ix+9)
+	jr nz, .zloop
+	ld hl, (ix-3)
+	ld de, 1024
+	add hl, de
+	ld (ix-3), hl
+	ld de, -32
+	dec (ix+12)
+	jr nz, .xloop
+.done:
+	ld a, c
+	ld sp, ix
+	pop ix
+	ret
+	
 ; void notfullfillscreen(uint8_t color, uint8_t* screenaddr): fills 175 rows
 _notfullfillscreen:
     push ix
@@ -572,12 +651,62 @@ _notfullfillscreen:
     ret
 
 draw5x5:                        ; ix += 10
-    DRAW5 -1270
+    DRAW5 10
     ret
 draw5x5_5:                      ; ix += 5 (pass B flat fill)
-    DRAW5 -1275
+    DRAW5 5
     ret
 
+; void notfullfillscreeninterlace1(uint8_t color, uint8_t* screenaddr)
+; fills rows 0,2,...,174 (88 rows)
+_notfullfillscreeninterlace1:
+    push ix
+    ld ix, 0
+    add ix, sp
+    ld e, (ix+6)            ; color
+    ld hl, (ix+9)           ; row 0
+    pop ix
+    ld a, 87                ; rows left after the first
+    jr fill_interlace
+
+; void notfullfillscreeninterlace2(uint8_t color, uint8_t* screenaddr)
+; fills rows 1,3,...,173 (87 rows)
+_notfullfillscreeninterlace2:
+    push ix
+    ld ix, 0
+    add ix, sp
+    ld e, (ix+6)            ; color
+    ld hl, (ix+9)
+    pop ix
+    ld bc, 320
+    add hl, bc              ; row 1
+    ld a, 86
+
+; in: hl = first row, e = color, a = rows left after the first
+fill_interlace:
+    ld (hl), e
+    push hl
+    pop de
+    inc de
+    ld bc, 319
+    ldir                    ; fill first row; hl = first+319, de = first+320
+    ex de, hl               ; hl = first+320
+    ld bc, 320
+    add hl, bc              ; first+640
+    ex de, hl               ; de = next dest, hl = first+319
+    ld bc, -319
+    add hl, bc              ; hl = first (source row)
+fill_interlace_row:
+    ld bc, 320
+    ldir                    ; copy the previous filled row
+    ld bc, 320
+    add hl, bc              ; source = the row just written
+    ex de, hl
+    add hl, bc              ; dest skips one row
+    ex de, hl
+    dec a
+    jr nz, fill_interlace_row
+    ret
 ; ---------------------------------------------------------
 ; void Sprite_8x8to32x32(uint8_t* src, uint8_t* dst)
 ; 8x8 sprite (8 bytes/row) -> 32x32 into a 320-stride buffer
@@ -839,9 +968,12 @@ dda_resume_end:
     jp dda_exit
 
 ; no hit: leave the background, advance one rect
+extern _bg_color
 dda_exit:
-    lea ix, ix+10
-    ret
+    ;lea ix, ix+10
+    ;ret
+    ld a, (_bg_color)
+    jp draw5x5
 
 ; ---- uint8_t ASM_DDA_FULL(uint8_t quadrant)  (legacy C wrapper, unused by the passes) ----
 ; Caller sets _dda_deltax/y/z, _dda_tmaxx/y/z, _dda_currblock.
@@ -1063,6 +1195,15 @@ tex_lookup:
 tex_clear:                  ; clear texel: restore walk state, resume from the same quadrant
     pop hl                  ; tmaxx
     pop de                  ; tmaxz
+    ld a, (hit_id)
+    cp a, RBP1+6            ; TEMPOUTLINEFLOOR
+    jp nz, dda_resume
+    ld a, (_DY+2)
+    bit 7, a
+    jp z, dda_resume        ; not looking down
+    lea bc, iy+0            ; bc = tmaxy
+    call fl_ymin            ; does the ray leave through the floor?
+    jp c, fl_draw
     jp dda_resume
 tex_skip3:                  ; whole face is the clear texture (x/z handlers also hold t)
     pop hl                  ; discard t
@@ -1115,6 +1256,8 @@ fl_z:
 
 floor_hit:
     ld a, (hit_id)
+    cp a, RBP1+6            ; TEMPOUTLINEFLOOR: box drawn on the cell's faces
+    jp z, fl_tex
     cp a, SLABID
     jr nc, fh_slab
     ld a, (_DY+2)
@@ -1171,9 +1314,10 @@ fl_tex_y:
     jp txtmthy_b
 
 ; ids RBP1..FLOOREND1-1 (13 entries). KEEP IN SYNC with floorcolorsconst[] in main.cpp
-floorcolors_tbl:
+public _floorcolors_tbl
+_floorcolors_tbl:
     db 255, 96, 224, 30   ; snowcarpet, dustunlit, dustlit, waterfloor
-    db 0, 0, 0, 0         ; unusedfloor1-4
+    db 108, 238, 255, 0         ; unusedfloor1-4
     db 28                 ; waterslab
     db 0, 0, 0, 0         ; unusedslab1-4
 
@@ -1181,7 +1325,7 @@ fl_draw:                    ; draw floorcolors[id] as a 5x5 rect
     ld de, 0
     ld a, (hit_id)
     ld e, a
-    ld hl, floorcolors_tbl-RBP1
+    ld hl, _floorcolors_tbl-RBP1
     add hl, de
     ld a, (hl)
     jp draw5x5
@@ -1266,6 +1410,9 @@ _raycast_cols_A2:
     ld a, 32
     ld (_col_cnt), a
 colA2:
+    ld a, (_col_cnt)
+    dec a
+    jr z, colA2_trace           ; x=315 has no right neighbour: always trace
     ld a, (ix-1)                ; colour = pixel to the left
     cp a, (ix+6)                ; vs pixel to the right (res+1)
     jr nz, colA2_trace
@@ -1290,7 +1437,8 @@ colA2_next:
     pop ix
     ret
 
-; ---- Pass B: 64 columns, 5 apart; flat-fill if pixel above == pixel two rects below ----
+; ---- Pass B: 64 columns, 5 apart; flat-fill if cell above == cell below ----
+; (compares TOP rows only: the other rows are stale until duplicate_rows runs)
 _raycast_cols_B:
     push ix
     push iy
@@ -1302,10 +1450,10 @@ end if
     ld (_col_cnt), a
 colB:
     lea hl, ix+0
-    ld bc, -320
+    ld bc, -1600                ; 5 rows up: top row of the cell above
     add hl, bc
-    ld a, (hl)                  ; colour of the pixel above
-    ld bc, 2240                 ; (+320*6) - (-320) -> pixel below
+    ld a, (hl)                  ; colour of the cell above
+    ld bc, 3200                 ; -> ix + 1600: top row of the cell below
     add hl, bc
     cp a, (hl)
     jr nz, colB_trace
@@ -1391,10 +1539,36 @@ _getddatmaxz:
     ld hl, _dda_tmaxz
     ret
 
-public _cache
-_cache:
-repeat 640
+public _inv_tabler
+_inv_tabler:
+repeat 1500
     nop
     nop
     nop
 end repeat
+
+public _duplicate_rows
+_duplicate_rows:;first argument is bufferstart
+	push ix
+	ld ix, 0
+	add ix, sp
+	ld de, (ix+6)
+	ld hl, 320
+	add hl, de
+	ex de, hl
+	;hl is top row, de is row below it
+	ld a, 35
+	.loop:
+		ld bc, 1280
+		ldir
+		ld bc, 320
+		add hl, bc
+		ex de, hl
+		add hl, bc
+		ex de, hl
+		dec a
+		jp nz, .loop
+		
+	
+	pop ix
+	ret
